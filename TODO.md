@@ -113,7 +113,9 @@ such code paths are only gated off, not adapted.
       (`R/integrated_enrichment_multiGSEA.R:18-22`) away from silently
       querying human/mouse-only libraries/databases when no organism is
       specified — error or warn loudly instead of returning
-      near-empty/mismatched results.
+      near-empty/mismatched results. (1.1.6: `enrichment_database = NULL`
+      switches Enrichr off in the DE and `integrative_results_*()` functions;
+      the default still queries human libraries without a warning.)
 - [ ] Prune unused `clusterProfiler::enrichGO`/`compareCluster` and
       `org.Hs.eg.db` imports (`R/integrative_results_supervised.R`,
       `_unsupervised.R`, `_clustering.R`) — dead code, unnecessary hard

@@ -9,6 +9,11 @@
 #' genes
 #' @param log2FoldChange log2 fold-change cutoff.
 #' @param padj adjusted p value threshold. Default to 0.05
+#' @param enrichment_database Enrichr libraries for the functional enrichment
+#' of the up- and down-regulated genes, see [pathway_analysis_enrichr()].
+#' Default [enrichr_databases()] (mostly human). `NULL` skips the step (no
+#' network access, no `functional_enrichment` slot), e.g. for non-mammalian
+#' organisms.
 #' @return Adds differential expression results to Multiassay object generated
 #' by Omix
 #'
@@ -24,7 +29,8 @@ rna_DE_analysis <- function(multiassay,
                             levels = NULL,
                             filter_protein_coding = TRUE,
                             log2FoldChange = 0.5,
-                            padj=0.05) {
+                            padj=0.05,
+                            enrichment_database = enrichr_databases()) {
   if (("dds" %in% names(multiassay@metadata)) == FALSE) {
     stop(cli::cli_alert_danger(
       paste("dds object not found in metadata, please run",
@@ -109,9 +115,13 @@ rna_DE_analysis <- function(multiassay,
   res$sig_gene <- list_DEG_limma
   })
 
-  functional_list=list()
-  for(j in names(res$sig_gene)){
-    functional_list[[j]]=lapply(res$sig_gene[[j]] ,pathway_analysis_enrichr)
+  functional_list <- NULL
+  if (optional_step_enabled(enrichment_database, enrichr_step)) {
+    functional_list=list()
+    for(j in names(res$sig_gene)){
+      functional_list[[j]]=lapply(res$sig_gene[[j]] ,pathway_analysis_enrichr,
+                                  enrichment_database = enrichment_database)
+    }
   }
   suppressMessages({
   res$functional_enrichment <- functional_list

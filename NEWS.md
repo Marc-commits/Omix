@@ -1,5 +1,19 @@
 # Omix News
 
+## Omix 1.1.6
+
+* The Enrichr functional enrichment can be switched off (CyanoOmix #4): the
+  new `enrichment_database` argument of `rna_DE_analysis()`,
+  `protein_DE_analysis()` and the four `integrative_results_*()` functions
+  is passed on to `pathway_analysis_enrichr()`; `NULL` skips the step (no
+  network access) and leaves `functional_enrichment` `NULL`. The default,
+  the new exported `enrichr_databases()`, is the previous library list, so
+  existing calls behave as before.
+* `multi_omic_report()` leaves out the functional enrichment section when its
+  results are `NULL`.
+* The prokaryote vignette lists Enrichr among the human/mouse-specific steps
+  and shows `enrichment_database = NULL`.
+
 ## Omix 1.1.5
 
 * The human/mouse-specific steps of `integrative_results_unsupervised()`,

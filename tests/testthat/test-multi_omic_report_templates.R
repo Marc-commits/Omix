@@ -1,6 +1,7 @@
 # The organism-specific sections of the multi_omic_report() templates
-# (cell types, TF enrichment, Open Targets) are hidden when their results are
-# NULL. Knits only those sections, so no full integration result is needed.
+# (cell types, functional enrichment, TF enrichment, Open Targets) are hidden
+# when their results are NULL. Knits only those sections, so no full
+# integration result is needed.
 
 template_dir <- function() {
   system.file("rmarkdown", "templates", "multi_omic", package = "Omix")
@@ -37,9 +38,12 @@ templates <- c("skeleton.Rmd", "skeleton2.Rmd", "skeleton3.Rmd", "skeleton4.Rmd"
 test_that("templates hide the organism-specific sections when results are NULL", {
   for (f in templates) {
     md <- knit_sections(f, c(
-      "show_cell_type <- FALSE", "show_TF <- FALSE", "show_OpenTargets <- FALSE"
+      "show_cell_type <- FALSE", "show_TF <- FALSE", "show_OpenTargets <- FALSE",
+      "show_functional_enrichment <- FALSE"
     ))
-    expect_false(grepl("Cell type enrichment|Transcription Factor|Open Targets|Error", md), label = f)
+    expect_false(grepl(
+      "Cell type enrichment|Functional enrichment|Transcription Factor|Open Targets|Error", md
+    ), label = f)
   }
 })
 
@@ -57,7 +61,10 @@ test_that("templates still show the sections when results exist", {
   for (f in templates) {
     md <- knit_sections(f, c(
       "show_cell_type <- TRUE", "show_TF <- FALSE", "show_OpenTargets <- TRUE",
-      "cluster <- 'C1'",
+      "show_functional_enrichment <- TRUE",
+      "cluster <- 'C1'", "database <- 'DB'",
+      "fe <- list(c1 = list(plot = list(DB = 'FE_PLOT')))",
+      "functional_enrichment <- list(positive = fe, negative = fe, C1 = list(up = fe, down = fe))",
       "cell_type <- list(positive = list(plots = 'CT_POS'), negative = list(plots = 'CT_NEG'),",
       "                  C1 = list(up = list(plots = 'CT_POS'), down = list(plots = 'CT_NEG')))",
       "ot <- list(rna = list(plot = 'OT_RNA'), protein = list(plot = 'OT_PROT'))",
@@ -67,6 +74,8 @@ test_that("templates still show the sections when results exist", {
     expect_match(md, "CT_NEG", fixed = TRUE, label = f)
     expect_match(md, "## Open Targets", fixed = TRUE, label = f)
     expect_match(md, "OT_PROT", fixed = TRUE, label = f)
+    expect_match(md, "## Functional enrichment", fixed = TRUE, label = f)
+    expect_match(md, "FE_PLOT", fixed = TRUE, label = f)
     expect_false(grepl("Transcription Factor", md), label = f)
   }
 })

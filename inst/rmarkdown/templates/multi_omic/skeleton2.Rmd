@@ -41,6 +41,7 @@ data <- qs::qread(params$metadata_path)
 show_cell_type <- !is.null(data[["cell_type"]])
 show_TF <- !is.null(data[["TF"]])
 show_OpenTargets <- !is.null(data[["OpenTargets"]])
+show_functional_enrichment <- !is.null(data[["functional_enrichment"]])
 list2env(data, envir = environment())
 database=param$database
 multimodal_omics=integration_param$multimodal_omics
@@ -368,11 +369,13 @@ cell_type$positive$plots
 cell_type$negative$plots
 ```
 
+```{asis, echo=show_functional_enrichment}
 ## Functional enrichment {.tabset}
 
 ### Positive weights
+```
 
-```{r, echo=FALSE}
+```{r, eval=show_functional_enrichment, include=show_functional_enrichment, echo=FALSE}
 plots=list()
 for (i in names(functional_enrichment$positive)){
   plots[[i]]<-functional_enrichment$positive[[i]]$plot[[database]]
@@ -381,9 +384,11 @@ for (i in names(functional_enrichment$positive)){
 plots
 ```
 
+```{asis, echo=show_functional_enrichment}
 ### Negative weights
+```
 
-```{r, echo=FALSE}
+```{r, eval=show_functional_enrichment, include=show_functional_enrichment, echo=FALSE}
 plots=list()
 for (i in names(functional_enrichment$negative)){
   plots[[i]]<-functional_enrichment$negative[[i]]$plot[[database]]

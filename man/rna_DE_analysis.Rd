@@ -10,7 +10,8 @@ rna_DE_analysis(
   levels = NULL,
   filter_protein_coding = TRUE,
   log2FoldChange = 0.5,
-  padj = 0.05
+  padj = 0.05,
+  enrichment_database = enrichr_databases()
 )
 }
 \arguments{
@@ -27,6 +28,12 @@ genes}
 \item{log2FoldChange}{log2 fold-change cutoff.}
 
 \item{padj}{adjusted p value threshold. Default to 0.05}
+
+\item{enrichment_database}{Enrichr libraries for the functional enrichment
+of the up- and down-regulated genes, see \code{\link[=pathway_analysis_enrichr]{pathway_analysis_enrichr()}}.
+Default \code{\link[=enrichr_databases]{enrichr_databases()}} (mostly human). \code{NULL} skips the step (no
+network access, no \code{functional_enrichment} slot), e.g. for non-mammalian
+organisms.}
 }
 \value{
 Adds differential expression results to Multiassay object generated

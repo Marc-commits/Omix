@@ -41,6 +41,7 @@ metadata <- qs::qread(params$metadata_path)
 show_cell_type <- !is.null(metadata[["cell_type"]])
 show_TF <- !is.null(metadata[["TF"]])
 show_OpenTargets <- !is.null(metadata[["OpenTargets"]])
+show_functional_enrichment <- !is.null(metadata[["functional_enrichment"]])
 list2env(metadata, envir = environment())
 database=param$database
 
@@ -341,11 +342,13 @@ cell_type$positive$plots
 cell_type$negative$plots
 ```
 
+```{asis, echo=show_functional_enrichment}
 ## Functional enrichment {.tabset}
 
 ### Positive weights
+```
 
-```{r, echo=FALSE}
+```{r, eval=show_functional_enrichment, include=show_functional_enrichment, echo=FALSE}
 plots=list()
 for (i in names(functional_enrichment$positive)){
   plots[[i]]<-functional_enrichment$positive[[i]]$plot[[database]]
@@ -354,9 +357,11 @@ for (i in names(functional_enrichment$positive)){
 plots
 ```
 
+```{asis, echo=show_functional_enrichment}
 ### Negative weights
+```
 
-```{r, echo=FALSE}
+```{r, eval=show_functional_enrichment, include=show_functional_enrichment, echo=FALSE}
 plots=list()
 for (i in names(functional_enrichment$negative)){
   plots[[i]]<-functional_enrichment$negative[[i]]$plot[[database]]

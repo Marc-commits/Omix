@@ -11,7 +11,8 @@ protein_DE_analysis(
   covariates = NULL,
   levels = c("Control", "AD"),
   log2FoldChange = 0.5,
-  padj = 0.05
+  padj = 0.05,
+  enrichment_database = enrichr_databases()
 )
 }
 \arguments{
@@ -29,6 +30,12 @@ disease group variable}
 \item{log2FoldChange}{Log2FC absolute threshold}
 
 \item{padj}{adjusted p value threshold. Default to 0.05}
+
+\item{enrichment_database}{Enrichr libraries for the functional enrichment
+of the up- and down-regulated proteins, see \code{\link[=pathway_analysis_enrichr]{pathway_analysis_enrichr()}}.
+Default \code{\link[=enrichr_databases]{enrichr_databases()}} (mostly human). \code{NULL} skips the step (no
+network access, no \code{functional_enrichment} slot), e.g. for non-mammalian
+organisms.}
 }
 \value{
 Adds differential expression results to Multiassay object generated

@@ -1,4 +1,31 @@
 ################################################################################
+#' Default Enrichr libraries
+#'
+#' The Enrichr libraries that [pathway_analysis_enrichr()] queries by default,
+#' and with it the functional enrichment of [rna_DE_analysis()],
+#' [protein_DE_analysis()] and the `integrative_results_*()` functions. Most
+#' are human-specific, so for other organisms pass libraries from
+#' [enrichR::listEnrichrDbs()] that fit, or `NULL` to skip the step there.
+#'
+#' @return character vector of Enrichr library names
+#'
+#' @family Enrichment analysis
+#'
+#' @export
+enrichr_databases <- function() {
+  c(
+    "GO_Molecular_Function_2021",
+    "GO_Cellular_Component_2021",
+    "GO_Biological_Process_2021",
+    "WikiPathways_2021_Human",
+    "Reactome_2016",
+    "KEGG_2021_Human",
+    "MSigDB_Hallmark_2020",
+    "BioCarta_2016"
+  )
+}
+
+################################################################################
 #' Functional enrichment analysis using enrichR
 #'
 #' Performs impacted pathway analysis with a list of genes.
@@ -8,6 +35,7 @@
 #' @param project_name The name of the project to save.
 #' @param enrichment_database Name of the database for enrichment. User can
 #' specify one or more database names from [enrichR::listEnrichrDbs()].
+#' Default [enrichr_databases()].
 #' @param is_output If TRUE a folder will be created and results of enrichment
 #' analysis will be saved otherwise a R list will be returned. Default FALSE
 #' @param output_dir Path for the output directory. Default is current dir.
@@ -28,16 +56,7 @@
 #' @export
 pathway_analysis_enrichr <- function(interest_gene = NULL,
                                      project_name = NULL,
-                                     enrichment_database = c(
-                                       "GO_Molecular_Function_2021",
-                                       "GO_Cellular_Component_2021",
-                                       "GO_Biological_Process_2021",
-                                       "WikiPathways_2021_Human",
-                                       "Reactome_2016",
-                                       "KEGG_2021_Human",
-                                       "MSigDB_Hallmark_2020",
-                                       "BioCarta_2016"
-                                     ),
+                                     enrichment_database = enrichr_databases(),
                                      is_output = FALSE,
                                      output_dir = ".",
                                      min_overlap = 3,

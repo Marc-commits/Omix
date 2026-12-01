@@ -1,6 +1,6 @@
 # integrative_results_unsupervised() with the organism-specific steps
-# (EWCE cell types, TF enrichment, Open Targets) switched off or on. All
-# building blocks are mocked, so this only tests the gating logic.
+# (EWCE cell types, TF enrichment, Open Targets, Enrichr) switched off or on.
+# All building blocks are mocked, so this only tests the gating logic.
 
 local_unsupervised_mocks <- function(calls, env = parent.frame()) {
   record <- function(name, value = list()) {
@@ -24,7 +24,11 @@ local_unsupervised_mocks <- function(calls, env = parent.frame()) {
       ranked_weights_positive = list(), ranked_weights_negative = list())),
     multiomics_network = function(...) list(graph = NULL),
     communities_network = function(...) list(communities = list(c1 = c("geneA_rna", "geneB_protein"))),
-    pathway_analysis_enrichr = function(...) list(),
+    pathway_analysis_enrichr = function(interest_gene, enrichment_database, ...) {
+      calls$pathway_analysis_enrichr <- c(calls$pathway_analysis_enrichr, 1L)
+      calls$enrichment_database <- enrichment_database
+      list()
+    },
     multiomics_modules = function(...) list(modules_eigen_value = data.frame()),
     correlation_heatmap = function(...) NULL,
     cell_type_enrichment = record("cell_type_enrichment", "ct"),
@@ -62,6 +66,28 @@ test_that("NULL ctd/TF_fp/disease_id skip the organism-specific steps", {
   expect_null(ir$TF)
   expect_null(ir$OpenTargets)
   expect_type(ir$functional_enrichment, "list")
+  # Enrichr still runs by default (one community per sign)
+  expect_length(calls$pathway_analysis_enrichr, 2)
+  expect_equal(calls$enrichment_database, enrichr_databases())
+})
+
+test_that("NULL enrichment_database skips Enrichr", {
+  calls <- new.env()
+  local_unsupervised_mocks(calls)
+  res <- run_unsupervised(disease_id = NULL, enrichment_database = NULL)
+  expect_null(calls$pathway_analysis_enrichr)
+
+  ir <- MultiAssayExperiment::metadata(res)$integrative_results$MOFA
+  expect_true("functional_enrichment" %in% names(ir))
+  expect_null(ir$functional_enrichment)
+})
+
+test_that("enrichment_database is passed on to pathway_analysis_enrichr()", {
+  calls <- new.env()
+  local_unsupervised_mocks(calls)
+  run_unsupervised(disease_id = NULL, enrichment_database = "KEGG_2019_Mouse")
+  expect_length(calls$pathway_analysis_enrichr, 2)
+  expect_equal(calls$enrichment_database, "KEGG_2019_Mouse")
 })
 
 test_that("ctd/TF_fp/disease_id given still run the steps", {

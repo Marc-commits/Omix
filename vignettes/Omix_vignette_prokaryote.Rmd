@@ -254,7 +254,8 @@ multiassay <- rna_DE_analysis(
   dependent = "diagnosis",
   levels = c("control", "treated"),
   filter_protein_coding = TRUE,
-  log2FoldChange = 0.2
+  log2FoldChange = 0.2,
+  enrichment_database = NULL # skip Enrichr (human/mouse libraries)
 )
 
 multiassay <- vertical_integration(
@@ -300,6 +301,11 @@ used on prokaryotic data:
   bacteria.
 - **`open_targets.R`** -- queries the OpenTargets human disease-target
   platform; there's no bacterial equivalent.
+- **Enrichr functional enrichment** (`pathway_analysis_enrichr()`) -- its
+  default libraries (`enrichr_databases()`) are mostly human, and it needs
+  network access. `rna_DE_analysis()`, `protein_DE_analysis()` and the
+  `integrative_results_*()` functions call it unless you pass
+  `enrichment_database = NULL`.
 - **`integrated_enrichment_multiGSEA.R`** -- `multiGSEA`'s pathway
   databases are themselves restricted to a small set of eukaryotic
   species.
@@ -314,11 +320,11 @@ used on prokaryotic data:
 none of them. The downstream `integrative_results_*()` functions do, unless
 you switch them off: cell-type enrichment runs only when `ctd` is given,
 transcription factor enrichment only when `TF_fp` is given (both default to
-`NULL`), and the Open Targets queries are skipped with `disease_id = NULL`.
+`NULL`), the Open Targets queries are skipped with `disease_id = NULL` and
+the Enrichr functional enrichment with `enrichment_database = NULL`.
 `integrative_results_unsupervised()` also needs `pseudotime_analysis =
 FALSE`. Skipped steps return `NULL`, and `multi_omic_report()` leaves their
-sections out. Their functional enrichment still queries Enrichr's
-human/mouse libraries.
+sections out.
 
 ```{r, eval=FALSE}
 multiassay <- integrative_results_unsupervised(
@@ -327,6 +333,7 @@ multiassay <- integrative_results_unsupervised(
   sense_check_variable = "condition",
   covariates = "condition",
   pseudotime_analysis = FALSE,
-  disease_id = NULL # ctd and TF_fp default to NULL
+  disease_id = NULL, # ctd and TF_fp default to NULL
+  enrichment_database = NULL
 )
 ```

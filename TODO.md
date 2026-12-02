@@ -100,6 +100,18 @@ such code paths are only gated off, not adapted.
       `TF_fp` optional, cover `integrative_results_clustering()`, and skip
       the matching sections in `inst/rmarkdown/templates/multi_omic/skeleton*.Rmd`
       (done in 1.1.5).
+- [ ] Fix `MOFA_get_relevant_factor()`
+      (`R/integrative_results_unsupervised.R:388-394`): it takes
+      `MOFAobject` but calls `MOFA2::get_variance_explained(integrated_object)`,
+      a free variable, so `integrative_results_unsupervised(integration_model
+      = "MOFA")` always stops with "object 'integrated_object' not found"
+      (found 2026-12-02 on 1.1.6 with CyanoOmix data). Not organism-specific.
+      Once fixed, the wrapper still doesn't fit a categorical design:
+      it picks the factor by covariate correlation (no explicit factor
+      argument) and the sign check `stats::cor(metadata[,
+      sense_check_variable], ...)` (`R/extract_weights.R:137`,
+      `R/posterior_probability.R:88`,
+      `R/integrative_results_supervised.R:987`) needs a numeric phenotype.
 
 ## Enrichment defaults and docs
 

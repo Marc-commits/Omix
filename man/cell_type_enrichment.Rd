@@ -23,6 +23,7 @@ Cell type enrichment of communities
 Other Enrichment analysis: 
 \code{\link{GSEA}()},
 \code{\link{enrichment_custom}()},
+\code{\link{enrichr_databases}()},
 \code{\link{integrated_enrichment_mutliGSEA}()},
 \code{\link{pathway_analysis_enrichr}()}
 }

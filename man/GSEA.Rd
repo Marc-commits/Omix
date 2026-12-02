@@ -23,6 +23,7 @@ Performs functional gene set enrichment analysis
 Other Enrichment analysis: 
 \code{\link{cell_type_enrichment}()},
 \code{\link{enrichment_custom}()},
+\code{\link{enrichr_databases}()},
 \code{\link{integrated_enrichment_mutliGSEA}()},
 \code{\link{pathway_analysis_enrichr}()}
 }

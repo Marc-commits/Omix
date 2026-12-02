@@ -7,9 +7,7 @@
 pathway_analysis_enrichr(
   interest_gene = NULL,
   project_name = NULL,
-  enrichment_database = c("GO_Molecular_Function_2021", "GO_Cellular_Component_2021",
-    "GO_Biological_Process_2021", "WikiPathways_2021_Human", "Reactome_2016",
-    "KEGG_2021_Human", "MSigDB_Hallmark_2020", "BioCarta_2016"),
+  enrichment_database = enrichr_databases(),
   is_output = FALSE,
   output_dir = ".",
   min_overlap = 3,
@@ -23,7 +21,8 @@ Column names should be gene, logFC, pval and padj respectively.}
 \item{project_name}{The name of the project to save.}
 
 \item{enrichment_database}{Name of the database for enrichment. User can
-specify one or more database names from \code{\link[enrichR:listEnrichrDbs]{enrichR::listEnrichrDbs()}}.}
+specify one or more database names from \code{\link[enrichR:listEnrichrDbs]{enrichR::listEnrichrDbs()}}.
+Default \code{\link[=enrichr_databases]{enrichr_databases()}}.}
 
 \item{is_output}{If TRUE a folder will be created and results of enrichment
 analysis will be saved otherwise a R list will be returned. Default FALSE}
@@ -46,6 +45,7 @@ Other Enrichment analysis:
 \code{\link{GSEA}()},
 \code{\link{cell_type_enrichment}()},
 \code{\link{enrichment_custom}()},
+\code{\link{enrichr_databases}()},
 \code{\link{integrated_enrichment_mutliGSEA}()}
 }
 \concept{Enrichment analysis}

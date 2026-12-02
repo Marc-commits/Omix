@@ -34,6 +34,7 @@ Other Enrichment analysis:
 \code{\link{GSEA}()},
 \code{\link{cell_type_enrichment}()},
 \code{\link{enrichment_custom}()},
+\code{\link{enrichr_databases}()},
 \code{\link{pathway_analysis_enrichr}()}
 }
 \concept{Enrichment analysis}
